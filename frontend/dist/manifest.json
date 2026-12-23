@@ -1,0 +1,17 @@
+{
+  "name": "Phim Bụi — Phim nét không bụi",
+  "short_name": "Phim Bụi",
+  "description": "Nền tảng xem phim trực tuyến 4K không quảng cáo với Vietsub, Thuyết minh và Lồng tiếng",
+  "start_url": "/phimhay",
+  "display": "standalone",
+  "background_color": "#191B24",
+  "theme_color": "#191B24",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

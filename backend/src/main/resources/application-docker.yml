@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/movie_platform}
+    username: ${SPRING_DATASOURCE_USERNAME:phimbui}
+    password: ${SPRING_DATASOURCE_PASSWORD:phimbui123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${IDP_PUBLIC_ISSUER_URI:http://localhost:8180/realms/movie-platform}
+          jwk-set-uri: ${IDP_URL:http://keycloak:8080}/realms/${IDP_REALM:movie-platform}/protocol/openid-connect/certs
+
+app:
+  cache:
+    mode: redis
+  storage:
+    mode: minio
+    public-base-url: ${STORAGE_PUBLIC_URL:http://localhost:9000/phim-bui-media}
+  search:
+    mode: meilisearch
+  auth:
+    mode: keycloak

@@ -1,0 +1,61 @@
+/* Phim Bụi — Custom Keycloak Dark Cinema Theme (#191B24 / #202330 / #F5C542) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-base: #191B24;
+  --bg-surface: #202330;
+  --bg-elevated: #272B3B;
+  --border-subtle: #2E3346;
+  --accent-gold: #F5C542;
+  --accent-gold-hover: #E5B32E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
+}
+
+body, .login-pf body {
+  background: radial-gradient(circle at top center, rgba(245, 197, 66, 0.14), transparent 48%), var(--bg-base) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.card-pf {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+#kc-header-wrapper {
+  color: var(--text-primary) !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pf-c-form-control, input[type="text"], input[type="password"], input[type="email"] {
+  background-color: var(--bg-base) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px !important;
+}
+
+.pf-c-form-control:focus, input:focus {
+  border-color: var(--accent-gold) !important;
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.25) !important;
+}
+
+.pf-c-button.pf-m-primary, #kc-login {
+  background-color: var(--accent-gold) !important;
+  color: #191B24 !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  border: none !important;
+}
+
+.pf-c-button.pf-m-primary:hover, #kc-login:hover {
+  background-color: var(--accent-gold-hover) !important;
+}
+
+a {
+  color: var(--accent-gold) !important;
+}

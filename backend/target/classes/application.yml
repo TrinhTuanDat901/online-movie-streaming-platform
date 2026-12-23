@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: phim-bui-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+idp:
+  url: ${IDP_URL:http://localhost:8180}
+  realm: ${IDP_REALM:movie-platform}
+  client-id: ${IDP_CLIENT_ID:movie-platform-backend}
+  client-secret: ${IDP_CLIENT_SECRET:phimbui-backend-secret-2026}
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000
+  cache:
+    mode: memory
+  storage:
+    mode: local
+    local-dir: ./uploads
+    public-base-url: http://localhost:8080/uploads
+    endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+    access-key: ${STORAGE_ACCESS_KEY:phimbuiadmin}
+    secret-key: ${STORAGE_SECRET_KEY:phimbuiadmin123}
+    bucket: ${STORAGE_BUCKET:phim-bui-media}
+  search:
+    mode: database
+    meili-url: ${SEARCH_MEILI_URL:http://localhost:7700}
+    meili-api-key: ${SEARCH_MEILI_API_KEY:phimbui_meili_master_key_2026}
+  auth:
+    mode: local
+  seed:
+    enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
